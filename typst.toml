@@ -1,0 +1,18 @@
+[package]
+name = "dope-cv"
+version = "0.1.0"
+compiler = "0.15.1"
+entrypoint = "src/lib.typ"
+authors = ["dope-cv contributors"]
+license = "MIT"
+description = "A fully configurable CV and cover letter template, styled from one TOML file. Based on modern-cv."
+keywords = ["CV", "Curriculum Vitae", "Resume", "Cover Letter", "Configurable", "Modern"]
+categories = ["cv"]
+disciplines = []
+# template/dope-cv.toml is the package's defaults: never exclude it.
+exclude = ["tests", "scripts", "examples", "docs"]
+
+[template]
+path = "template"
+entrypoint = "resume.typ"
+thumbnail = "thumbnail.png"

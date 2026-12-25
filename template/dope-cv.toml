@@ -1,0 +1,943 @@
+# dope-cv.toml: every visual setting of your CV and cover letter.
+#
+# This file holds styling only. Your name, contacts, wording, and dates live in
+# cv.typ and sections/*.typ. Delete any setting to get the default back; an
+# empty file gives the default look.
+#
+# How values are written:
+#   lengths  "11pt", "1.5em", "15mm", "0.5in"   (always with a unit)
+#   colors   "#262F99" or a name defined in [colors], such as "accent"
+#   fonts    "Roboto", ["Roboto", "Arial"], or a name defined in [fonts]
+#   "none"   turns a feature off where a comment says it is allowed
+#   orders   arrays such as ["name", "positions"]; leave an item out to hide it
+#
+# Inheritance: [text] is the base for all text. A part only sets what differs.
+# Settings that inherit are shown commented out (# key = value) so you can see
+# every option; uncomment one to override it. [entry] is shared by
+# [experience-entry], [education-entry], and [project-entry]. Tables under
+# [resume.…] and [cover-letter.…] override any setting for one document only.
+
+# ══════════════════════════════════════════════════════════════════════
+# Colors: define names here, then use them anywhere a color is expected
+# ══════════════════════════════════════════════════════════════════════
+
+# Add your own names freely. Changing `accent` recolors everything that uses it.
+[colors]
+accent = "#262F99"                  # names, positions, section titles
+text = "#333333"                    # body text
+muted = "#5d5d5d"                   # secondary text: footer, letter details
+strong = "#131A28"                  # entry bodies and contact icons
+rule = "#000000"                    # section heading rules
+
+# ══════════════════════════════════════════════════════════════════════
+# Fonts: define font roles here, then use them in font-family
+# ══════════════════════════════════════════════════════════════════════
+
+# Each role is a family name or a list of fallbacks. Run `typst fonts` to list
+# the fonts Typst can see. Add your own roles freely.
+[fonts]
+body = ["Source Sans 3"]            # running text
+display = ["Roboto"]                # your name in the header
+
+# ══════════════════════════════════════════════════════════════════════
+# Base text: everything inherits from here
+# ══════════════════════════════════════════════════════════════════════
+
+# Every text part below accepts these same eight keys.
+[text]
+font-family = "body"                # a family name, a list of fallbacks, or a name from [fonts]
+font-weight = "regular"             # thin | extralight | light | regular | medium | semibold | bold | extrabold | black | 100 to 900
+font-style = "normal"               # normal | italic | oblique
+font-stretch = "100%"               # a percentage from "50%" to "200%"
+size = "11pt"                       # a length, such as "11pt"
+color = "text"                      # a hex color such as "#333333", or a name from [colors]
+letter-spacing = "0pt"              # a length; "0pt" is normal spacing
+letter-case = "normal"              # normal | small-caps | uppercase
+
+# ══════════════════════════════════════════════════════════════════════
+# Page
+# ══════════════════════════════════════════════════════════════════════
+
+[page]
+paper = "a4"                        # a Typst paper name: "a4", "us-letter", "us-legal", "a5", ...
+background = "none"                 # a color, or "none" for white/transparent
+columns = 1                         # number of text columns, 1 or more
+column-gap = "4%"                   # a length or percentage between columns
+footer-reserve = "10mm"             # extra bottom margin kept free for the footer when it is shown
+footer-descent = "35%"              # distance from the text area to the footer: a length or a percentage of the reserve
+
+[page.margin]
+top = "10mm"                        # a length
+bottom = "10mm"                     # a length
+left = "15mm"                       # a length
+right = "15mm"                      # a length
+
+# ══════════════════════════════════════════════════════════════════════
+# Paragraphs
+# ══════════════════════════════════════════════════════════════════════
+
+[paragraph]
+spacing = "0.75em"                  # space between paragraphs
+leading = "0.65em"                  # space between lines of a paragraph
+justify = true                      # true | false
+hyphenate = "auto"                  # "auto" (follows justify) | true | false
+first-line-indent = "0pt"           # indent of each paragraph's first line
+
+# ══════════════════════════════════════════════════════════════════════
+# Header: name, positions, address, contacts, picture
+# ══════════════════════════════════════════════════════════════════════
+
+[header]
+layout = "picture-right"            # picture-right | picture-left | picture-top | no-picture
+alignment = "center"                # left | center | right   (alignment of the text rows)
+vertical-alignment = "middle"       # top | middle | bottom   (text block next to the picture)
+order = ["name", "positions", "address", "contacts"]  # rows from: name, positions, address, contacts
+gutter = "10pt"                     # space between picture and text
+text-column-width = "1fr"           # width of the text column: "auto", a length, a percentage, or "1fr"-style fraction
+picture-column-width = "auto"       # width of the picture column: same values as above
+height = "auto"                     # "auto" or a length: fixed height of the header
+name-separator = " "                # text between first and last name
+name-space-below = "5pt"            # space under the name
+row-spacing = "0.75em"              # space between the other header rows
+space-below = "0pt"                 # extra space between the header and the first section
+
+[header.first-name]
+font-family = "display"
+font-weight = "thin"
+size = "32pt"
+color = "accent"
+# Inherited from [text]:
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[header.last-name]
+font-family = "display"
+font-weight = "bold"
+size = "32pt"
+# Inherited from [text]:
+# font-style = "normal"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[header.positions]
+separator = "  ·  "                 # text between positions
+size = "9pt"
+color = "accent"
+letter-case = "small-caps"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+
+[header.address]
+show-icon = false                   # true | false
+icon = "location-crosshairs"        # a Font Awesome icon name, see fontawesome.com/search
+size = "9pt"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[header.contacts]
+separator = ""                      # text between contacts, such as "|" or "·"; "" for space only
+separator-spacing = "5pt"           # space on each side of the separator
+item-height = "9pt"                 # "auto" or a length: line box height of each contact
+size = "9pt"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[header.contact-icon]
+visible = true                      # true | false: show icons before contacts
+color = "strong"                    # a color
+size = "auto"                       # "auto" (same as contact text) or a length
+gap = "4pt"                         # space between icon and text
+
+# Font Awesome icon for each contact type (fontawesome.com/search).
+# Add a line for any contact type you use in cv.typ.
+[header.contact-icon.by-type]
+birth = "cake"
+phone = "square-phone"
+email = "envelope"
+github = "github"
+gitlab = "gitlab"
+bitbucket = "bitbucket"
+codeberg = "codeberg"
+forgejo = "forgejo"
+linkedin = "linkedin"
+twitter = "twitter"
+telegram = "telegram"
+bluesky = "bluesky"
+mastodon = "mastodon"
+scholar = "google-scholar"
+orcid = "orcid"
+website = "globe"
+
+[header.picture]
+size = "4cm"                        # width and height of the picture
+shape = "circle"                    # circle | rounded | square
+corner-radius = "8pt"               # corner radius for shape = "rounded"
+border = "none"                     # "none" or a stroke such as "1pt accent"
+alignment = "center"                # left | center | right   (within its column)
+vertical-alignment = "middle"       # top | middle | bottom
+
+# ══════════════════════════════════════════════════════════════════════
+# Section headings: the `= Title` lines
+# ══════════════════════════════════════════════════════════════════════
+
+[section-heading]
+layout = "rule-after"               # rule-after | rule-below | underline | boxed | plain | centered-rules
+alignment = "left"                  # left | center | right   (rule-below, underline, boxed, plain)
+space-above = "1.2em"               # space above the heading
+space-below = "1.2em"               # space below the heading
+keep-with-next = true               # true | false: never leave a heading alone at the bottom of a page
+box-fill = "none"                   # boxed layout: background color or "none"
+box-inset = "4pt"                   # boxed layout: padding inside the box
+box-radius = "2pt"                  # boxed layout: corner radius
+
+[section-heading.title]
+font-weight = "bold"
+size = "16pt"
+color = "accent"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[section-heading.rule]
+thickness = "1pt"                   # a length
+color = "rule"                      # a color
+length = "auto"                     # "auto" (fill the line) or a length or percentage
+gap = "auto"                        # "auto" (a word space) or a length between title and rule
+offset = "0pt"                      # vertical shift of the rule: positive moves it up
+
+[section-heading.icon]
+name = "none"                       # "none" or a Font Awesome icon shown before every section title
+color = "accent"                    # a color
+size = "auto"                       # "auto" (same as title) or a length
+gap = "0.4em"                       # space between icon and title
+
+# ══════════════════════════════════════════════════════════════════════
+# Entries: shared by experience, education, and projects
+# ══════════════════════════════════════════════════════════════════════
+
+[entry]
+layout = "two-line"                 # two-line | single-line | date-column
+rows = [["title", "location"], ["description", "date"]]  # [left, right] pairs from: title, location, date, description, none
+separator = ", "                    # single-line layout: text between parts on the same side
+date-column-width = "20%"           # date-column layout: width of the date column
+column-gutter = "10pt"              # date-column layout: space after the date column
+row-spacing = "0.4em"               # space between the rows of an entry's heading
+space-above = "1em"                 # space above each entry
+space-below = "0.65em"              # space below each entry
+keep-together = true                # true | false: keep an entry's heading on the same page as its body
+
+[entry.title]
+font-weight = "bold"
+size = "12pt"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[entry.location]
+font-weight = "medium"
+size = "11pt"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[entry.description]
+size = "10pt"
+letter-case = "small-caps"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+
+[entry.date]
+font-weight = "light"
+size = "9pt"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[entry.body]
+leading = "0.65em"                  # space between lines
+space-above = "0.5em"               # space between heading and body
+paragraph-spacing = "0.75em"        # space between paragraphs and list items
+font-weight = "light"
+size = "10pt"
+color = "strong"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[entry.bullet]
+marker = "•"                        # the bullet symbol, such as "•", "–", "▸"
+indent = "0pt"                      # indent of the bullet
+body-indent = "0.5em"               # space between bullet and text
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+# ══════════════════════════════════════════════════════════════════════
+# Experience entries: only what differs from [entry]
+# ══════════════════════════════════════════════════════════════════════
+
+# Everything here inherits from [entry]. Uncomment a line to change it
+# for this entry type only.
+[experience-entry]
+# layout = "two-line"
+# rows = [["title", "location"], ["description", "date"]]
+# separator = ", "
+# date-column-width = "20%"
+# column-gutter = "10pt"
+# row-spacing = "0.4em"
+# space-above = "1em"
+# space-below = "0.65em"
+# keep-together = true
+
+[experience-entry.title]
+# font-family = "body"
+# font-weight = "bold"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "12pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[experience-entry.location]
+# font-family = "body"
+# font-weight = "medium"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[experience-entry.description]
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "10pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "small-caps"
+
+[experience-entry.date]
+# font-family = "body"
+# font-weight = "light"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "9pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[experience-entry.body]
+# leading = "0.65em"
+# space-above = "0.5em"
+# paragraph-spacing = "0.75em"
+# font-family = "body"
+# font-weight = "light"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "10pt"
+# color = "strong"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[experience-entry.bullet]
+# marker = "•"
+# indent = "0pt"
+# body-indent = "0.5em"
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+# ══════════════════════════════════════════════════════════════════════
+# Education entries: only what differs from [entry]
+# ══════════════════════════════════════════════════════════════════════
+
+# Everything here inherits from [entry]. Uncomment a line to change it
+# for this entry type only.
+[education-entry]
+# layout = "two-line"
+# rows = [["title", "location"], ["description", "date"]]
+# separator = ", "
+# date-column-width = "20%"
+# column-gutter = "10pt"
+# row-spacing = "0.4em"
+# space-above = "1em"
+# space-below = "0.65em"
+# keep-together = true
+
+[education-entry.title]
+# font-family = "body"
+# font-weight = "bold"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "12pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[education-entry.location]
+# font-family = "body"
+# font-weight = "medium"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[education-entry.description]
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "10pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "small-caps"
+
+[education-entry.date]
+# font-family = "body"
+# font-weight = "light"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "9pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[education-entry.body]
+# leading = "0.65em"
+# space-above = "0.5em"
+# paragraph-spacing = "0.75em"
+# font-family = "body"
+# font-weight = "light"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "10pt"
+# color = "strong"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[education-entry.bullet]
+# marker = "•"
+# indent = "0pt"
+# body-indent = "0.5em"
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+# ══════════════════════════════════════════════════════════════════════
+# Project entries: only what differs from [entry]
+# ══════════════════════════════════════════════════════════════════════
+
+# Everything here inherits from [entry]. Uncomment a line to change it
+# for this entry type only.
+[project-entry]
+# layout = "two-line"
+# rows = [["title", "location"], ["description", "date"]]
+# separator = ", "
+# date-column-width = "20%"
+# column-gutter = "10pt"
+# row-spacing = "0.4em"
+# space-above = "1em"
+# space-below = "0.65em"
+# keep-together = true
+
+[project-entry.title]
+# font-family = "body"
+# font-weight = "bold"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "12pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[project-entry.location]
+# font-family = "body"
+# font-weight = "medium"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[project-entry.description]
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "10pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "small-caps"
+
+[project-entry.date]
+# font-family = "body"
+# font-weight = "light"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "9pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[project-entry.body]
+# leading = "0.65em"
+# space-above = "0.5em"
+# paragraph-spacing = "0.75em"
+# font-family = "body"
+# font-weight = "light"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "10pt"
+# color = "strong"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[project-entry.bullet]
+# marker = "•"
+# indent = "0pt"
+# body-indent = "0.5em"
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+# ══════════════════════════════════════════════════════════════════════
+# Certificates
+# ══════════════════════════════════════════════════════════════════════
+
+[certificates]
+layout = "list"                     # list | compact | grid
+order = ["name", "issuer", "date", "credential-id", "description"]  # parts from: name, issuer, date, credential-id, description
+separator = ", "                    # text between parts on the same line
+date-range-separator = " – "        # text between the date and the expiry date
+columns = 2                         # grid layout: number of cards per row
+gutter = "8pt"                      # grid layout: space between cards
+card-fill = "none"                  # grid layout: card background color or "none"
+card-border = "0.5pt muted"         # grid layout: card border stroke or "none"
+card-inset = "6pt"                  # grid layout: padding inside each card
+card-radius = "3pt"                 # grid layout: card corner radius
+item-spacing = "0.65em"             # space between certificates
+space-above = "0.7em"               # space above the list
+space-below = "0.7em"               # space below the list
+
+[certificates.name]
+font-weight = "bold"
+size = "12pt"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[certificates.issuer]
+font-style = "italic"
+color = "muted"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-stretch = "100%"
+# size = "11pt"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[certificates.date]
+font-weight = "medium"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[certificates.credential-id]
+size = "9pt"
+color = "muted"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[certificates.description]
+font-weight = "light"
+size = "10pt"
+color = "strong"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[certificates.icon]
+name = "none"                       # "none" or a Font Awesome icon shown before each name (a certificate's own `icon` wins)
+color = "accent"                    # a color
+size = "auto"                       # "auto" (same as name) or a length
+gap = "0.4em"                       # space between icon and name
+
+# ══════════════════════════════════════════════════════════════════════
+# Skills
+# ══════════════════════════════════════════════════════════════════════
+
+[skills]
+layout = "rows"                     # rows | grid | tags
+category-width = "3fr"              # rows/grid: category column width ("auto", length, percentage, fraction)
+items-width = "8fr"                 # rows/grid: items column width
+gutter = "10pt"                     # space between category and items
+row-spacing = "0.65em"              # space between categories
+space-above = "2pt"                 # space above the skills block
+space-below = "1.25em"              # space below the skills block
+tag-fill = "none"                   # tags layout: tag background color or "none"
+tag-border = "0.5pt muted"          # tags layout: tag border stroke or "none"
+tag-inset = "3pt"                   # tags layout: padding inside each tag
+tag-radius = "3pt"                  # tags layout: tag corner radius
+tag-spacing = "4pt"                 # tags layout: space between tags
+
+[skills.category]
+hyphenate = false                   # true | false
+font-weight = "bold"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[skills.item]
+font-weight = "light"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[skills.highlighted-item]
+font-weight = "semibold"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[skills.separator]
+symbol = ", "                       # text between skills
+font-weight = "light"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+# ══════════════════════════════════════════════════════════════════════
+# Footer
+# ══════════════════════════════════════════════════════════════════════
+
+[footer]
+visible = true                      # true | false
+name-separator = " · "              # text between your name and the document name
+page-number-format = "1"            # a Typst numbering pattern: "1", "i", "1 / 1" (with total), "- 1 -"
+
+[footer.left]
+content = "date"                    # date | name | document | name-and-document | page-number | none
+size = "8pt"
+color = "muted"
+letter-case = "small-caps"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+
+[footer.center]
+content = "name-and-document"       # date | name | document | name-and-document | page-number | none
+size = "8pt"
+color = "muted"
+letter-case = "small-caps"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+
+[footer.right]
+content = "page-number"             # date | name | document | name-and-document | page-number | none
+size = "8pt"
+color = "muted"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+# ══════════════════════════════════════════════════════════════════════
+# Cover letter
+# ══════════════════════════════════════════════════════════════════════
+
+[letter]
+recipient-layout = "date-right"     # date-right | date-above | date-below
+recipient-order = ["recipient-name", "recipient-organization", "recipient-address"]  # from: recipient-name, recipient-organization, recipient-address
+recipient-space-above = "1.5em"     # space above the recipient block
+recipient-space-below = "1.5em"     # space below the recipient block
+opening-order = ["subject", "salutation"]  # from: subject, salutation
+ending-order = ["closing", "signature", "attachment-note"]  # from: closing, signature, attachment-note
+
+[letter.recipient-name]
+font-weight = "bold"
+size = "12pt"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[letter.recipient-organization]
+size = "9pt"
+color = "muted"
+letter-case = "small-caps"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+
+[letter.recipient-address]
+leading = "1em"                     # space between address lines
+space-above = "0.65em"              # space above organization and address
+space-below = "0.65em"              # space below organization and address
+size = "9pt"
+color = "muted"
+# Inherited from [text]:
+# font-family = "body"
+# font-weight = "regular"
+# font-style = "normal"
+# font-stretch = "100%"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[letter.date]
+font-weight = "light"
+font-style = "italic"
+size = "9pt"
+# Inherited from [text]:
+# font-family = "body"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[letter.subject]
+alignment = "left"                  # left | center | right
+underline = "0.5pt"                 # "none" or a stroke such as "0.5pt" or "1pt accent"
+underline-offset = "0.3em"          # distance of the underline below the text
+font-weight = "bold"
+size = "12pt"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[letter.salutation]
+alignment = "left"                  # left | center | right
+space-above = "1em"                 # a length
+space-below = "1em"                 # a length
+font-weight = "light"
+color = "muted"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[letter.body]
+paragraph-spacing = "1.5em"         # space between paragraphs of the letter
+font-weight = "light"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[letter.closing]
+alignment = "left"                  # left | center | right
+space-above = "1em"                 # space above the closing words
+font-weight = "light"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[letter.signature]
+alignment = "left"                  # left | center | right
+image-width = "150pt"               # width of your signature image, if you give one
+font-weight = "bold"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[letter.credentials]
+separator = " "                     # text between your name and credentials
+font-weight = "light"
+# Inherited from [text]:
+# font-family = "body"
+# font-style = "normal"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+[letter.attachment-note]
+alignment = "left"                  # left | center | right
+vertical-alignment = "bottom"       # top | bottom: bottom pins it to the end of the page
+font-weight = "light"
+font-style = "italic"
+# Inherited from [text]:
+# font-family = "body"
+# font-stretch = "100%"
+# size = "11pt"
+# color = "text"
+# letter-spacing = "0pt"
+# letter-case = "normal"
+
+# ══════════════════════════════════════════════════════════════════════
+# Per-document overrides
+# ══════════════════════════════════════════════════════════════════════
+# [resume.<anything>] and [cover-letter.<anything>] accept every setting above
+# (except [colors] and [fonts]) and apply to that document only.
+
+[cover-letter.header]
+layout = "picture-left"
+alignment = "right"
+vertical-alignment = "top"
+gutter = "0pt"
+text-column-width = "2fr"
+picture-column-width = "1fr"
+height = "100pt"
+
+[cover-letter.header.picture]
+alignment = "left"
+
+[cover-letter.header.address]
+font-weight = "bold"
+color = "muted"
+
+[cover-letter.header.contacts]
+size = "8pt"
+font-weight = "light"
+separator = "|"
+separator-spacing = "1.5pt"
+item-height = "auto"
+
+[cover-letter.section-heading]
+space-above = "2em"
+space-below = "1em"
