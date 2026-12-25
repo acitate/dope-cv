@@ -123,6 +123,12 @@ def suite_coverage():
     extra = sorted(reduced - schema)
     record("coverage/schema-keys-in-toml", not missing, "not in dope-cv.toml: " + ", ".join(missing))
     record("coverage/toml-keys-in-schema", not extra, "not in schema: " + ", ".join(extra))
+    # Styling only: no URLs, email addresses, file paths, or sample names.
+    text = (ROOT / "template" / "dope-cv.toml").read_text()
+    found = re.findall(r"https?://\S+|www\.\S+|\b\S+\.(?:com|org|net|io)\b|\S+@\S+\.\S+|\S+\.(?:png|jpe?g|svg|pdf|typ)\b(?<!\*\.typ)|John|Smith", text)
+    # Mentions of cv.typ and sections/*.typ point users to where content goes.
+    found = [f for f in found if f not in ("sections/*.typ", "cv.typ")]
+    record("coverage/toml-has-styling-only", not found, ", ".join(found))
     # The shipped file must also be valid TOML.
     try:
         tomllib.loads((ROOT / "template" / "dope-cv.toml").read_text())

@@ -137,7 +137,7 @@ letter-case = "small-caps"
 
 [header.address]
 show-icon = false                   # true | false
-icon = "location-crosshairs"        # a Font Awesome icon name, see fontawesome.com/search
+icon = "location-crosshairs"        # a Font Awesome icon name, such as "location-dot"
 size = "9pt"
 # Inherited from [text]:
 # font-family = "body"
@@ -168,7 +168,7 @@ color = "strong"                    # a color
 size = "auto"                       # "auto" (same as contact text) or a length
 gap = "5.8pt"                       # space between icon and text
 
-# Font Awesome icon for each contact type (fontawesome.com/search).
+# Font Awesome icon name for each contact type.
 # Add a line for any contact type you use in cv.typ.
 [header.contact-icon.by-type]
 birth = "cake"

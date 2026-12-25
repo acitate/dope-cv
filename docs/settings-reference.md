@@ -110,7 +110,7 @@ Text settings set here: `size = "9pt"`, `color = "accent"`, `letter-case = "smal
 | Setting | Default | Allowed values |
 | --- | --- | --- |
 | `show-icon` | `false` | true \| false |
-| `icon` | `"location-crosshairs"` | a Font Awesome icon name, see fontawesome.com/search |
+| `icon` | `"location-crosshairs"` | a Font Awesome icon name, such as "location-dot" |
 
 Text settings set here: `size = "9pt"`.
 
@@ -135,7 +135,7 @@ Text settings set here: `color = "strong"`, `size = "auto"`.
 
 ## `[header.contact-icon.by-type]`
 
-Font Awesome icon for each contact type (fontawesome.com/search). Add a line for any contact type you use in cv.typ.
+Font Awesome icon name for each contact type. Add a line for any contact type you use in cv.typ.
 
 | Setting | Default | Allowed values |
 | --- | --- | --- |
