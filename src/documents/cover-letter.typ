@@ -1,7 +1,7 @@
 // The cover letter document.
 
 #import "page.typ": document-header, page-setup, place-header
-#import "../primitives/text.typ": text-args
+#import "../primitives/text.typ": apply-case, text-args
 #import "../components/letter.typ": letter-ending
 
 /// Like resume, plus the letter's labels and an optional custom signature.
@@ -11,7 +11,7 @@
   {
     set par(spacing: config.letter.body.paragraph-spacing)
     set text(..text-args(config.letter.body))
-    body
+    apply-case(config.letter.body, body)
   }
   letter-ending(config.letter, person, labels, signature: signature)
 }

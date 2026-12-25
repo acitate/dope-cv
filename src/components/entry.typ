@@ -1,7 +1,7 @@
 // One implementation for experience, education, and project entries. Each
 // entry type is this function bound to its own resolved style section.
 
-#import "../primitives/text.typ": styled, text-args
+#import "../primitives/text.typ": apply-case, styled, text-args
 #import "../primitives/content.typ": join-present, present
 #import "../primitives/layout.typ": split-row, stack-blocks
 
@@ -61,7 +61,7 @@
     indent: bullet.indent,
     body-indent: bullet.body-indent,
   )
-  body
+  apply-case(part, body)
 }
 
 /// style: the resolved style section of one entry type.

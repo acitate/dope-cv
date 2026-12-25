@@ -53,13 +53,16 @@
     gutter: style.gutter,
     ..items.map(parts => block(
       width: 100%,
-      height: 100%,
       fill: style.card-fill,
       stroke: style.card-border,
       inset: style.card-inset,
       radius: style.card-radius,
       breakable: false,
-      ordered-parts(style.order, parts).map(p => block(above: 0pt, below: 0pt, p)).join(v(style.item-spacing / 2)),
+      // Narrow cards read better unjustified.
+      {
+        set par(justify: false)
+        ordered-parts(style.order, parts).map(p => block(above: 0pt, below: 0pt, p)).join(v(style.item-spacing / 2))
+      },
     ))
   ),
 )
