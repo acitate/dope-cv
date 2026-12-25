@@ -324,3 +324,21 @@
     }
   }
 }
+
+#let validate-metadata(metadata) = {
+  let allowed = ("title", "author", "description", "keywords")
+  if type(metadata) != dictionary {
+    typst-fail("`metadata` must be a dictionary such as (keywords: (\"Engineer\",)).")
+  }
+  for key in metadata.keys() {
+    if key not in allowed {
+      let suggestion = closest(key, allowed)
+      typst-fail(
+        "unknown field `metadata." + key + "`."
+          + if suggestion != none { " Did you mean `" + suggestion + "`?" } else {
+            " Allowed: " + allowed.join(", ") + "."
+          },
+      )
+    }
+  }
+}

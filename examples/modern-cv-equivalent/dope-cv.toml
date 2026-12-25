@@ -1,0 +1,29 @@
+# The non-default options used by modern-cv's sample files.
+
+[resume.page]
+paper = "us-letter"
+
+[resume.footer]
+visible = false
+
+[resume.header.address]
+show-icon = true
+
+[resume.header.contacts]
+separator = "|"
+separator-spacing = "2pt"
+
+[cover-letter.page]
+paper = "us-gov-legal"
+
+[cover-letter.footer]
+visible = false
+
+[cover-letter.text]
+font-family = "Times New Roman"
+
+[cover-letter.header.address]
+show-icon = true
+
+[cover-letter.letter]
+ending-order = ["closing", "signature"]

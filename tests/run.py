@@ -154,7 +154,11 @@ def compile_project(name, project, package_path, documents=("resume.typ", "cover
         out = OUT / "projects" / name / (Path(doc).stem + ("-{p}.png" if png else ".pdf"))
         out.parent.mkdir(parents=True, exist_ok=True)
         r = compile_file(project / doc, out, fmt="png" if png else None, root=project, package_path=package_path)
-        record(f"template/{name}/{doc}", r.returncode == 0 and "warning" not in r.stderr, r.stderr)
+        # The modern-cv equivalent asks for Times New Roman like modern-cv's
+        # sample; a missing font is the only warning allowed.
+        warnings = [l for l in r.stderr.splitlines() if l.startswith("warning")
+                    and not (name.endswith("modern-cv-equivalent") and "unknown font family" in l)]
+        record(f"template/{name}/{doc}", r.returncode == 0 and not warnings, r.stderr)
 
 
 def suite_template():
@@ -201,7 +205,9 @@ STRING_LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 # option names, units of structure. A user-facing string has a space or a
 # capital letter and is not a message to the developer (error messages are
 # allowed per the brief and start with the file name).
-ALLOWED_STRING = re.compile(r"^[a-z0-9_:/.#@?=&+-]*$|^dope-cv|^cv\.typ")
+ALLOWED_STRING = re.compile(r"^[a-z0-9_:/.#@?=&+-]*$|^[\s{}]*$|^dope-cv|^cv\.typ")
+MARKUP_WORDS = re.compile(r"\[[^\]\[#]*[A-Za-z]+ [A-Za-z]+[^\]]*\]")
+REGEX_CALL = re.compile(r'regex\("(?:[^"\\]|\\.)*"\)')
 
 
 def suite_source():
@@ -214,7 +220,9 @@ def suite_source():
             if top != "config" and STYLE_LITERAL.search(code):
                 problems.append(f"style  {rel}:{no}: {line.strip()}")
             if top not in ("config", "content"):
-                for s in STRING_LITERAL.findall(code):
+                if MARKUP_WORDS.search(STRING_LITERAL.sub('""', code)):
+                    problems.append(f"markup {rel}:{no}: {line.strip()}")
+                for s in STRING_LITERAL.findall(REGEX_CALL.sub("", code)):
                     if s and not ALLOWED_STRING.match(s) and not s.startswith(("dope-cv", "cv.typ")):
                         problems.append(f"string {rel}:{no}: \"{s}\"")
     record("source/no-styling-or-strings-outside-config-content", not problems, "\n".join(problems))

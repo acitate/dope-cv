@@ -97,8 +97,8 @@ text-column-width = "1fr"           # width of the text column: "auto", a length
 picture-column-width = "auto"       # width of the picture column: same values as above
 height = "auto"                     # "auto" or a length: fixed height of the header
 name-separator = "auto"             # text between first and last name; "auto" uses the language's rule (a space, or none in Chinese and Japanese)
-name-space-below = "5pt"            # space under the name
-row-spacing = "0.75em"              # space between the other header rows
+name-space-below = "13pt"           # space under the name
+row-spacing = "6.75pt"              # space between the other header rows
 space-below = "0pt"                 # extra space between the header and the first section
 
 [header.first-name]
@@ -166,7 +166,7 @@ size = "9pt"
 visible = true                      # true | false: show icons before contacts
 color = "strong"                    # a color
 size = "auto"                       # "auto" (same as contact text) or a length
-gap = "4pt"                         # space between icon and text
+gap = "5.8pt"                       # space between icon and text
 
 # Font Awesome icon for each contact type (fontawesome.com/search).
 # Add a line for any contact type you use in cv.typ.
@@ -203,8 +203,8 @@ vertical-alignment = "middle"       # top | middle | bottom
 [section-heading]
 layout = "rule-after"               # rule-after | rule-below | underline | boxed | plain | centered-rules
 alignment = "left"                  # left | center | right   (rule-below, underline, boxed, plain)
-space-above = "1.2em"               # space above the heading
-space-below = "1.2em"               # space below the heading
+space-above = "19.9pt"              # space above the heading
+space-below = "9.8pt"               # space below the heading
 keep-with-next = true               # true | false: never leave a heading alone at the bottom of a page
 box-fill = "none"                   # boxed layout: background color or "none"
 box-inset = "4pt"                   # boxed layout: padding inside the box
@@ -244,9 +244,9 @@ rows = [["title", "location"], ["description", "date"]]  # [left, right] pairs f
 separator = ", "                    # single-line layout: text between parts on the same side
 date-column-width = "20%"           # date-column layout: width of the date column
 column-gutter = "10pt"              # date-column layout: space after the date column
-row-spacing = "0.4em"               # space between the rows of an entry's heading
-space-above = "1em"                 # space above each entry
-space-below = "0.65em"              # space below each entry
+row-spacing = "8pt"                 # space between the rows of an entry's heading
+space-above = "12pt"                # space above each entry
+space-below = "12.8pt"              # space below each entry
 keep-together = true                # true | false: keep an entry's heading on the same page as its body
 
 [entry.title]
@@ -295,7 +295,7 @@ size = "9pt"
 
 [entry.body]
 leading = "0.65em"                  # space between lines
-space-above = "0.5em"               # space between heading and body
+space-above = "6.2pt"               # space between heading and body
 paragraph-spacing = "0.75em"        # space between paragraphs and list items
 font-weight = "light"
 size = "10pt"
@@ -333,9 +333,9 @@ body-indent = "0.5em"               # space between bullet and text
 # separator = ", "
 # date-column-width = "20%"
 # column-gutter = "10pt"
-# row-spacing = "0.4em"
-# space-above = "1em"
-# space-below = "0.65em"
+# row-spacing = "8pt"
+# space-above = "12pt"
+# space-below = "12.8pt"
 # keep-together = true
 
 [experience-entry.title]
@@ -380,7 +380,7 @@ body-indent = "0.5em"               # space between bullet and text
 
 [experience-entry.body]
 # leading = "0.65em"
-# space-above = "0.5em"
+# space-above = "6.2pt"
 # paragraph-spacing = "0.75em"
 # font-family = "body"
 # font-weight = "light"
@@ -416,9 +416,9 @@ body-indent = "0.5em"               # space between bullet and text
 # separator = ", "
 # date-column-width = "20%"
 # column-gutter = "10pt"
-# row-spacing = "0.4em"
-# space-above = "1em"
-# space-below = "0.65em"
+# row-spacing = "8pt"
+# space-above = "12pt"
+# space-below = "12.8pt"
 # keep-together = true
 
 [education-entry.title]
@@ -463,7 +463,7 @@ body-indent = "0.5em"               # space between bullet and text
 
 [education-entry.body]
 # leading = "0.65em"
-# space-above = "0.5em"
+# space-above = "6.2pt"
 # paragraph-spacing = "0.75em"
 # font-family = "body"
 # font-weight = "light"
@@ -499,9 +499,9 @@ body-indent = "0.5em"               # space between bullet and text
 # separator = ", "
 # date-column-width = "20%"
 # column-gutter = "10pt"
-# row-spacing = "0.4em"
-# space-above = "1em"
-# space-below = "0.65em"
+# row-spacing = "8pt"
+# space-above = "12pt"
+# space-below = "12.8pt"
 # keep-together = true
 
 [project-entry.title]
@@ -546,7 +546,7 @@ body-indent = "0.5em"               # space between bullet and text
 
 [project-entry.body]
 # leading = "0.65em"
-# space-above = "0.5em"
+# space-above = "6.2pt"
 # paragraph-spacing = "0.75em"
 # font-family = "body"
 # font-weight = "light"
@@ -586,7 +586,7 @@ card-border = "0.5pt muted"         # grid layout: card border stroke or "none"
 card-inset = "6pt"                  # grid layout: padding inside each card
 card-radius = "3pt"                 # grid layout: card corner radius
 item-spacing = "0.65em"             # space between certificates
-space-above = "0.7em"               # space above the list
+space-above = "12pt"                # space above the list
 space-below = "0.7em"               # space below the list
 
 [certificates.name]
@@ -656,10 +656,11 @@ gap = "0.4em"                       # space between icon and name
 
 [skills]
 layout = "rows"                     # rows | grid | tags
-category-width = "3fr"              # rows/grid: category column width ("auto", length, percentage, fraction)
-items-width = "8fr"                 # rows/grid: items column width
+category-width = "3fr"              # rows/tags: category column width ("auto", length, percentage, fraction)
+items-width = "8fr"                 # rows/tags: items column width
+columns = 3                         # grid layout: number of categories per row
 gutter = "10pt"                     # space between category and items
-row-spacing = "0.65em"              # space between categories
+row-spacing = "9pt"                 # space between categories
 space-above = "2pt"                 # space above the skills block
 space-below = "1.25em"              # space below the skills block
 tag-fill = "none"                   # tags layout: tag background color or "none"
@@ -769,6 +770,7 @@ recipient-order = ["recipient-name", "recipient-organization", "recipient-addres
 recipient-space-above = "1.5em"     # space above the recipient block
 recipient-space-below = "1.5em"     # space below the recipient block
 opening-order = ["subject", "salutation"]  # from: subject, salutation
+opening-paragraph-spacing = "0.75em"  # space between paragraphs in the recipient block and the opening
 ending-order = ["closing", "signature", "attachment-note"]  # from: closing, signature, attachment-note
 
 [letter.recipient-name]
@@ -885,7 +887,7 @@ font-weight = "bold"
 # letter-case = "normal"
 
 [letter.credentials]
-separator = " "                     # text between your name and credentials
+separator = "  "                    # text between your name and credentials
 font-weight = "light"
 # Inherited from [text]:
 # font-family = "body"
@@ -938,6 +940,9 @@ separator = "|"
 separator-spacing = "1.5pt"
 item-height = "auto"
 
+[cover-letter.header.contact-icon]
+gap = "5.6pt"
+
 [cover-letter.section-heading]
-space-above = "2em"
-space-below = "1em"
+space-above = "30.8pt"
+space-below = "15.4pt"

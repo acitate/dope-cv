@@ -173,3 +173,15 @@
 #let legacy-codes = (gr: "el", sp: "es")
 
 #let label-names = languages.en.labels.keys()
+
+/// Formats a datetime for the language; text is passed through unchanged.
+#let format-date(date, language) = {
+  if type(date) == datetime { date.display(languages.at(language).date-format) } else { date }
+}
+
+/// The full name as plain text, in the language's order.
+#let full-name(first-name, last-name, language) = {
+  let lang = languages.at(language)
+  let (a, b) = if lang.name-order == "family-first" { (last-name, first-name) } else { (first-name, last-name) }
+  a + lang.name-join + b
+}
