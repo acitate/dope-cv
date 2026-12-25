@@ -47,7 +47,9 @@
   date-column: (style, parts) => grid(
     columns: (style.date-column-width, 1fr),
     column-gutter: style.column-gutter,
-    parts.date, stacked-rows(style, heading-rows(style, parts, skip: ("date",))),
+    // A narrow column: never stretch a date range across it.
+    { set par(justify: false); parts.date },
+    stacked-rows(style, heading-rows(style, parts, skip: ("date",))),
   ),
 )
 
@@ -86,7 +88,8 @@
     block(above: style.space-above, below: style.space-below, width: 100%, breakable: true, grid(
       columns: (style.date-column-width, 1fr),
       column-gutter: style.column-gutter,
-      parts.date,
+      // A narrow column: never stretch a date range across it.
+      { set par(justify: false); parts.date },
       {
         stacked-rows(style, heading-rows(style, parts, skip: ("date",)))
         block(above: style.body.space-above, below: 0pt, width: 100%, entry-body(style, body))

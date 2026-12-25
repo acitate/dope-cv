@@ -77,7 +77,7 @@ Source files read: `src/resume.typ`, `src/coverletter.typ`, `src/helpers.typ`,
 | contacts size / weight / style | `9pt` / `regular` / `normal` | `header.contacts.size/font-weight/font-style` |
 | contacts box height | `9pt` | `header.contacts.item-height` |
 | `contact-items-separator` | `h(10pt)` | `header.contacts.separator` (`""`) + `header.contacts.separator-spacing` (`5pt` each side) |
-| `contact-items-inset` (icon–text gap) | `(left: 4pt)` | `header.contact-icon.gap` |
+| `contact-items-inset` (icon–text gap) | `(left: 4pt)` plus a word space from markup | `header.contact-icon.gap` (`5.8pt`; `5.6pt` for the cover letter's 8pt contacts) |
 | contact icon color | `darknight` | `header.contact-icon.color` |
 | icons shown | always | `header.contact-icon.visible` |
 | icon per contact type (17 icons in icons.typ) | see below | `header.contact-icon.by-type.<type>` |
@@ -180,7 +180,7 @@ Source files read: `src/resume.typ`, `src/coverletter.typ`, `src/helpers.typ`,
 | `resume-item` size / style / weight / fill | `10pt` / normal / `light` / darknight | `entry.body.*` |
 | `resume-item` leading | `0.65em` | `entry.body.leading` |
 | `resume-item` block above | `0.5em` | `entry.body.space-above` |
-| `resume-item` nested block above/below | `0.75em` / `1.25em` | `entry.body.block-spacing` |
+| `resume-item` nested block above/below | `0.75em` / `1.25em` | `entry.body.paragraph-spacing` (effective spacing folded into `entry.space-below`) |
 | bullet marker | Typst default `•` | `entry.bullet.marker` |
 | list indent | Typst default `0pt` / `0.5em` | `entry.bullet.indent`, `entry.bullet.body-indent` |
 | `accent-color`, `location-color` args | ignored (bug) | removed; use `*-entry.title.color`, `*-entry.location.color` |
@@ -266,6 +266,27 @@ Source files read: `src/resume.typ`, `src/coverletter.typ`, `src/helpers.typ`,
 | custom signature / closing | `signature:`, `closing:` args | `setup(signature: …)`, `[letter] ending-order` |
 | author fields | `author` dict | `setup(personal: (...))` |
 | "Cumulative GPA:" (resume-gpa) | English-only string | not ported |
+
+## How spacing defaults were derived
+
+modern-cv's spacing comes from several interacting rules, so the literal values above
+are not always the distances you see:
+
+- `em` inside its heading show rules resolves against Typst's built-in level-1 heading
+  size (1.4 × 11pt = 15.4pt), not 11pt. The cover letter's `2em`/`1em` heading padding
+  is therefore `30.8pt`/`15.4pt`.
+- Adjacent block spacings collapse to the larger value, and `pad` adds on top of them.
+- `0.75em` paragraph spacing between header rows resolves at the rows' 9pt size (`6.75pt`).
+
+dope-cv makes every gap one explicit setting. In dope-cv, `em` always means the base
+text size, including inside section headings. The defaults were measured against
+`docs/baselines/` with pixel row profiles until the default output matched:
+`header.name-space-below = 13pt`, `header.row-spacing = 6.75pt`,
+`section-heading.space-above/below = 19.9pt/9.8pt`, `entry.space-above/below =
+12pt/12.8pt`, `entry.row-spacing = 8pt`, `entry.body.space-above = 6.2pt`, and
+`skills.row-spacing = 9pt`. The cover letter keeps modern-cv's padding model
+(`letter.recipient-space-*`, `letter.salutation.space-*`), so its values are the
+originals.
 
 ## Bugs in the original, and how dope-cv fixes them
 

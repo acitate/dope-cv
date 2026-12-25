@@ -1,0 +1,107 @@
+# Bold: teal accent, picture on the left, boxed headings, a date column,
+# skill tags, and certificate cards. Everything else keeps the default.
+
+[colors]
+accent = "#0f766e"
+pale = "#e6f2f1"
+text = "#1f2937"
+muted = "#6b7280"
+strong = "#111827"
+
+[page.margin]
+top = "14mm"
+
+[header]
+layout = "picture-left"
+alignment = "left"
+gutter = "16pt"
+
+[header.picture]
+shape = "rounded"
+size = "3.4cm"
+corner-radius = "12pt"
+border = "2pt accent"
+
+[header.first-name]
+font-weight = "bold"
+color = "accent"
+
+[header.last-name]
+font-weight = "bold"
+
+[header.contact-icon]
+color = "accent"
+
+[section-heading]
+layout = "boxed"
+box-fill = "pale"
+box-inset = "5pt"
+box-radius = "4pt"
+
+[section-heading.title]
+size = "13pt"
+letter-case = "uppercase"
+letter-spacing = "1pt"
+
+[section-heading.icon]
+name = "angles-right"
+size = "11pt"
+
+[section-heading.rule]
+color = "pale"
+
+[entry]
+layout = "date-column"
+date-column-width = "18%"
+rows = [["title", "location"], ["description", "none"]]
+
+[entry.date]
+color = "accent"
+font-weight = "semibold"
+size = "10pt"
+
+[entry.description]
+color = "accent"
+
+[entry.bullet]
+marker = "▸"
+color = "accent"
+
+[skills]
+layout = "tags"
+category-width = "28%"
+items-width = "1fr"
+tag-fill = "pale"
+tag-border = "none"
+tag-radius = "8pt"
+tag-inset = "4pt"
+
+[skills.item]
+font-weight = "regular"
+size = "10pt"
+
+[skills.highlighted-item]
+color = "accent"
+size = "10pt"
+
+[certificates]
+layout = "grid"
+columns = 2
+card-fill = "pale"
+card-border = "none"
+
+[certificates.icon]
+name = "award"
+
+[certificates.name]
+size = "11pt"
+
+[footer.center]
+color = "accent"
+
+[cover-letter.header]
+layout = "picture-left"
+alignment = "left"
+
+[cover-letter.letter.subject]
+color = "accent"

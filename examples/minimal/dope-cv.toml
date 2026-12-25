@@ -1,0 +1,117 @@
+# Minimal: serif, monochrome, no picture or icons, compact single-line entries.
+# Everything not listed here keeps the default.
+
+[colors]
+accent = "#1a1a1a"
+text = "#1a1a1a"
+muted = "#666666"
+strong = "#1a1a1a"
+rule = "#999999"
+
+[fonts]
+body = ["Libertinus Serif"]
+display = ["Libertinus Serif"]
+
+[page.margin]
+left = "22mm"
+right = "22mm"
+top = "18mm"
+
+[header]
+layout = "no-picture"
+alignment = "left"
+order = ["name", "positions", "contacts"]
+
+[header.first-name]
+font-weight = "regular"
+size = "26pt"
+
+[header.last-name]
+font-weight = "regular"
+size = "26pt"
+
+[header.positions]
+letter-case = "normal"
+font-style = "italic"
+size = "11pt"
+
+[header.contacts]
+separator = "·"
+separator-spacing = "4pt"
+size = "10pt"
+
+[header.contact-icon]
+visible = false
+
+[section-heading]
+layout = "rule-below"
+space-above = "16pt"
+space-below = "8pt"
+
+[section-heading.title]
+size = "10.5pt"
+letter-case = "uppercase"
+letter-spacing = "1.5pt"
+font-weight = "semibold"
+
+[section-heading.rule]
+thickness = "0.4pt"
+gap = "2pt"
+
+[entry]
+layout = "single-line"
+separator = ", "
+space-above = "10pt"
+space-below = "10pt"
+
+[entry.title]
+size = "11pt"
+font-weight = "semibold"
+
+[entry.description]
+letter-case = "normal"
+font-style = "italic"
+size = "11pt"
+
+[entry.location]
+font-weight = "regular"
+size = "10pt"
+
+[entry.date]
+font-weight = "regular"
+size = "10pt"
+
+[entry.body]
+font-weight = "regular"
+
+[entry.bullet]
+marker = "–"
+
+[skills.item]
+font-weight = "regular"
+
+[certificates]
+layout = "compact"
+order = ["name", "issuer", "date"]
+
+[certificates.name]
+size = "11pt"
+font-weight = "semibold"
+
+[footer.left]
+content = "none"
+
+[footer.center]
+content = "page-number"
+letter-case = "normal"
+
+[footer.right]
+content = "none"
+
+[cover-letter.header]
+layout = "no-picture"
+alignment = "left"
+height = "auto"
+
+[cover-letter.header.contacts]
+separator = "·"
